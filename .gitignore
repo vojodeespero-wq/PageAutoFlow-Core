@@ -1,0 +1,24 @@
+# Python / Virtualenv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# 実行時生成ファイル
+logs/
+output/
+temp_*/
+config.json
+
+# ベンチマーク実行出力・公開PDFローカルキャッシュ
+benchmarks/results/
+benchmarks/track_c/cache/
+
+# 外部OCRエンジン（任意導入）
+ndlocr-lite/

@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "description": "Track C 公開実文書アサーション評価レジストリ（PDF バイナリは Git 管理せず実行時にキャッシュ取得・SHA-256 検証）",
+  "documents": [
+    {
+      "doc_id": "omnidocbench_2412",
+      "title": "OmniDocBench: Benchmarking Diverse PDF Document Parsing with Comprehensive Annotations",
+      "license": "arXiv (非独占配布ライセンス・評価目的参照)",
+      "url": "https://arxiv.org/pdf/2412.07626.pdf",
+      "sha256": "2160acf355867ecdcec5e2d0253f8dd55979b158d9b2ca07089442500e49e562",
+      "dpi": 150,
+      "pages": [
+        {
+          "page": 1,
+          "category": "public_academic_2col",
+          "assertions": [
+            {"id": "od_p1_h1", "type": "heading", "text": "OmniDocBench", "description": "論文タイトルが見出し化されていること"},
+            {"id": "od_p1_pres1", "type": "present", "text": "Shanghai AI Laboratory", "description": "所属機関名が欠落していないこと"},
+            {"id": "od_p1_ord1", "type": "order", "items": ["OmniDocBench", "Abstract", "Document content extraction", "large language models"], "description": "タイトル→Abstract→本文の順であること"},
+            {"id": "od_p1_notbl", "type": "no_table", "description": "2段組アブストラクトページで誤表検出がないこと"}
+          ]
+        },
+        {
+          "page": 6,
+          "category": "public_academic_complex_table",
+          "assertions": [
+            {"id": "od_p6_pres1", "type": "present", "text": "MinerU", "description": "比較手法 MinerU が含まれること"},
+            {"id": "od_p6_pres2", "type": "present", "text": "Qwen2-VL-72B", "description": "比較手法 Qwen2-VL-72B が含まれること"},
+            {"id": "od_p6_tbl1", "type": "table_cell", "row_key": "MinerU", "value": "78.6", "description": "MinerU 行の TableTEDS EN 値 78.6 が同一行にあること"},
+            {"id": "od_p6_tbl2", "type": "table_cell", "row_key": "Marker", "value": "67.6", "description": "Marker 行の TableTEDS EN 値 67.6 が同一行にあること"},
+            {"id": "od_p6_ord1", "type": "order", "items": ["Pipeline Tools", "MinerU", "Expert VLMs", "General VLMs", "Table 2"], "description": "表内のグループ順序が保たれていること"}
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "stockmark_ocr_2612",
+      "title": "Stockmark-OCR: Failure-Driven Render-as-Annotation Synthesis for Complex Japanese Documents",
+      "license": "arXiv (非独占配布ライセンス・評価目的参照)",
+      "url": "https://arxiv.org/pdf/2612.12515.pdf",
+      "sha256": "912095531335e64c65477a74b8248d24350fbbf6f96d4f917f3f68117f7341bb",
+      "dpi": 150,
+      "pages": [
+        {
+          "page": 1,
+          "category": "public_jp_en_mixed",
+          "assertions": [
+            {"id": "sm_p1_h1", "type": "heading", "text": "Stockmark-OCR", "description": "タイトルが見出し化されていること"},
+            {"id": "sm_p1_jp1", "type": "present", "text": "段組", "description": "日本語表記「段組」が欠落していないこと"},
+            {"id": "sm_p1_jp2", "type": "present", "text": "見開き", "description": "日本語表記「見開き」が欠落していないこと"},
+            {"id": "sm_p1_ord1", "type": "order", "items": ["Stockmark-OCR", "Abstract", "Mixed vertical", "render-as-annotation"], "description": "タイトル→Abstract→本文の順序が保たれていること"},
+            {"id": "sm_p1_notbl", "type": "no_table", "description": "タイトル・概要ページで誤表検出がないこと"}
+          ]
+        },
+        {
+          "page": 2,
+          "category": "public_toc_page",
+          "assertions": [
+            {"id": "sm_p2_pres1", "type": "present", "text": "Contents", "description": "目次見出しが含まれること"},
+            {"id": "sm_p2_ord1", "type": "order", "items": ["Introduction", "Data Engine", "Training Strategy"], "description": "目次章立ての順序が保たれていること"},
+            {"id": "sm_p2_notbl", "type": "no_table", "description": "目次ページを表と誤検出しないこと"}
+          ]
+        },
+        {
+          "page": 3,
+          "category": "public_academic_body",
+          "assertions": [
+            {"id": "sm_p3_h1", "type": "heading", "text": "Introduction", "description": "章見出し Introduction が見出し化されていること"},
+            {"id": "sm_p3_pres1", "type": "present", "text": "OmniDocBench", "description": "本文中の OmniDocBench が欠落していないこと"},
+            {"id": "sm_p3_notbl", "type": "no_table", "description": "本文ページで表誤検出がないこと"}
+          ]
+        }
+      ]
+    }
+  ]
+}
