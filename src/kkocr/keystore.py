@@ -11,6 +11,7 @@ import json
 import os
 import secrets
 import shutil
+import sys
 import threading
 from pathlib import Path
 from typing import Any, Dict, Optional, Protocol
@@ -120,6 +121,32 @@ class WinDPAPIProtector:
             ) from e
 
 
+class PosixFileProtector:
+    """
+    非 Windows 環境（Linux / macOS）向けのローカルファイル保護実装。
+    ファイルパーミッション（0600）による所有者限定アクセスとフォーマット識別ヘッダで管理する。
+    """
+
+    _MAGIC = b"PAF-POSIX-V2:"
+
+    def protect(self, data: bytes) -> bytes:
+        """識別ヘッダを付与して返す。"""
+        return self._MAGIC + data
+
+    def unprotect(self, blob: bytes) -> bytes:
+        """識別ヘッダを検証して平文データを返す。"""
+        if not isinstance(blob, (bytes, bytearray)) or not blob.startswith(self._MAGIC):
+            raise KeyStoreCorruptedError("キーストアデータが破損しています")
+        return bytes(blob[len(self._MAGIC) :])
+
+
+def _get_default_protector() -> KeyProtector:
+    """実行プラットフォームに応じた既定の鍵保護実装を返す。"""
+    if sys.platform == "win32":
+        return WinDPAPIProtector()
+    return PosixFileProtector()
+
+
 class InMemoryProtector:
     """
     単体テスト専用のインメモリ鍵保護実装（OS 状態に依存せず検証するための DI 用）。
@@ -162,7 +189,7 @@ class KeyStore:
     ) -> None:
         self.path: Path = Path(path) if path is not None else get_default_keystore_path()
         self.protector: KeyProtector = (
-            protector if protector is not None else WinDPAPIProtector()
+            protector if protector is not None else _get_default_protector()
         )
         self._lock = threading.RLock()
 
@@ -186,6 +213,11 @@ class KeyStore:
                 f.flush()
                 os.fsync(f.fileno())
             os.replace(tmp_path, self.path)
+            if sys.platform != "win32":
+                try:
+                    os.chmod(self.path, 0o600)
+                except OSError:
+                    pass
         except Exception:
             if tmp_path.exists():
                 try:

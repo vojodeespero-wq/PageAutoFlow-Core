@@ -3,6 +3,7 @@ PageAutoFlow - キーストア（DPAPI / HKDF / .pafkey バックアップ）単
 """
 import json
 from pathlib import Path
+import sys
 import pytest
 
 from kkocr.keystore import (
@@ -161,6 +162,7 @@ def test_import_backup_error_and_overwrite_handling(tmp_path: Path) -> None:
         dst_ks.import_backup("my-strong-passphrase", bad_n_path, overwrite=True)
 
 
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows DPAPI is only available on Windows")
 def test_win_dpapi_protector_roundtrip(tmp_path: Path) -> None:
     """Windows DPAPI 実機での保護・復号ラウンドトリップと破損時例外の検証"""
     protector = WinDPAPIProtector()

@@ -32,6 +32,12 @@ _FONT_CANDIDATES_REGULAR = [
     r"C:\Windows\Fonts\YuGothR.ttc",
     r"C:\Windows\Fonts\meiryo.ttc",
     r"C:\Windows\Fonts\msgothic.ttc",
+    # Linux / Ubuntu 日本語フォント候補
+    "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf",
+    "/usr/share/fonts/truetype/fonts-japanese-gothic.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
 ]
 
 _FONT_CANDIDATES_BOLD = [
@@ -40,6 +46,12 @@ _FONT_CANDIDATES_BOLD = [
     r"C:\Windows\Fonts\meiryob.ttc",
     r"C:\Windows\Fonts\BIZ-UDGothicR.ttc",
     r"C:\Windows\Fonts\msgothic.ttc",
+    # Linux / Ubuntu 日本語フォント候補
+    "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf",
+    "/usr/share/fonts/truetype/fonts-japanese-gothic.ttf",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
 ]
 
 

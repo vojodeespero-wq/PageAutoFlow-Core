@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import sys
 from typing import Any, Dict, Optional
 
 from benchmarks.report_generator import (
@@ -24,6 +25,18 @@ from benchmarks.run_table_bench import run_table_benchmark
 
 
 def main(argv: Optional[list[str]] = None) -> int:
+    # 英語 Windows 環境 (cp1252) での日本語ログ出力による UnicodeEncodeError を防止
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+    if hasattr(sys.stderr, "reconfigure"):
+        try:
+            sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
     parser = argparse.ArgumentParser(description="PageAutoFlow 段組み・表復元 比較ベンチマーク")
     parser.add_argument(
         "--track",
