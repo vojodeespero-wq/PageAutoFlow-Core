@@ -2,6 +2,9 @@
 
 [日本語 README](README.md)
 
+[![Get it from Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Get%20PageAutoFlow-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9NK70R1P0PSX?hl=en-US&gl=US&cid=github_readme)
+[![Website](https://img.shields.io/badge/Website-pageautoflow.espevo.com-06B6D4?style=for-the-badge)](https://pageautoflow.espevo.com/)
+
 **PageAutoFlow-Core** is the open-source layout analysis, reading-order restoration, visual table reconstruction, multi-format document conversion, and privacy-preserving verification engine powering **PageAutoFlow**.
 
 All parsing, document generation, and signature verification run locally without sending document content to external servers.
@@ -53,6 +56,9 @@ uv run pageautoflow-core verify output.pdf
 This repository contains the open-source **core analysis, conversion, verification, and benchmark suite** under **Apache License 2.0**.
 
 If you need the guided 5-step desktop GUI, automated browser/screen page capture, spread splitting, and packaged Windows binaries (EXE / MSIX), see the commercial desktop edition of **PageAutoFlow**.
+
+- **Microsoft Store (Windows 10 / 11 64-bit)**: https://apps.microsoft.com/detail/9NK70R1P0PSX?hl=en-US&gl=US&cid=github_readme
+- **Website & Docs**: https://pageautoflow.espevo.com/
 
 ---
 

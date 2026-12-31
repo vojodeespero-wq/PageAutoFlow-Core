@@ -2,6 +2,9 @@
 
 [English README](README.en.md)
 
+[![Get it from Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Get%20PageAutoFlow-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9NK70R1P0PSX?hl=ja-JP&gl=JP&cid=github_readme)
+[![Website](https://img.shields.io/badge/Website-pageautoflow.espevo.com-06B6D4?style=for-the-badge)](https://pageautoflow.espevo.com/ja/)
+
 **PageAutoFlow-Core** は、スキャン文書や画像から検索・引用・再読できるデジタル文書を生成するためのオープンソース解析エンジンです。
 
 **PageAutoFlow** の中核となるレイアウト解析・読み順復元・表構造復元・文書出力・署名照合モジュール、および再現可能な比較ベンチマークを Apache License 2.0 で公開しています。
@@ -65,6 +68,9 @@ uv run pageautoflow-core verify output.pdf
 本リポジトリはオープンソースの **解析・変換・照合コア** を提供します。
 
 5ステップの案内 GUI、ブラウザ／画面の自動ページめくり、見開き左右分割、Windows 向け単体実行ファイル（EXE / MSIX）を利用したい場合は、デスクトップアプリ版 **PageAutoFlow**（30ページまで無料試用・Pro版買い切り）をご利用ください。
+
+- **Microsoft Store（Windows 10 / 11 64-bit）**: https://apps.microsoft.com/detail/9NK70R1P0PSX?hl=ja-JP&gl=JP&cid=github_readme
+- **公式サイト・ドキュメント**: https://pageautoflow.espevo.com/ja/
 
 ---
 
